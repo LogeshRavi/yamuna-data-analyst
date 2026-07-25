@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yamuna S — Data Analyst</title>
+<meta name="description" content="Yamuna S — Data Analyst specializing in data validation, ETL testing, and Power BI reporting across Banking and Automotive domains.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F8FA;
+    --panel:#FFFFFF;
+    --ink:#14171F;
+    --muted:#6B7385;
+    --line:#DCE1EA;
+    --blue:#2F6FED;
+    --teal:#0E9C8C;
+    --blue-tint:#EAF0FE;
+    --teal-tint:#E7F7F4;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .display{font-family:'Space Grotesk', sans-serif;}
+
+  a{color:inherit;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 28px;}
+
+  /* subtle grid backdrop */
+  .grid-bg{
+    position:fixed; inset:0; z-index:-1;
+    background-image:
+      linear-gradient(to right, rgba(20,23,31,0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20,23,31,0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 80%);
+  }
+
+  header{
+    position:sticky; top:0; z-index:10;
+    background:rgba(247,248,250,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 28px; max-width:920px; margin:0 auto;
+  }
+  .logo{font-weight:600; font-size:15px; letter-spacing:0.02em;}
+  .logo .dot{color:var(--blue);}
+  nav ul{list-style:none; display:flex; gap:28px;}
+  nav a{font-size:14px; color:var(--muted); text-decoration:none; transition:color .15s;}
+  nav a:hover{color:var(--ink);}
+  .nav-cta{
+    font-size:13px; padding:8px 16px; border-radius:6px;
+    background:var(--ink); color:#fff !important; text-decoration:none;
+  }
+
+  /* ---- HERO: query block ---- */
+  .hero{padding:76px 0 60px;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--teal); font-weight:600; margin-bottom:22px;
+  }
+  .eyebrow::before{content:''; width:6px; height:6px; border-radius:50%; background:var(--teal); box-shadow:0 0 0 4px var(--teal-tint);}
+
+  .query-block{
+    background:#12141C; color:#E8EAF0;
+    border-radius:10px; padding:22px 24px;
+    font-size:14px; overflow-x:auto;
+    box-shadow:0 20px 40px -20px rgba(20,23,31,0.35);
+    margin-bottom:30px;
+  }
+  .query-block .kw{color:#7FB0FF;}
+  .query-block .str{color:#7BD9C4;}
+  .query-block .com{color:#7C8394;}
+  .query-block .cursor{display:inline-block; width:7px; height:16px; background:#7FB0FF; vertical-align:text-bottom; animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  h1{
+    font-size:clamp(36px, 6vw, 58px);
+    line-height:1.05;
+    font-weight:700;
+    letter-spacing:-0.02em;
+    margin-bottom:16px;
+  }
+  h1 .accent{color:var(--blue);}
+  .role-line{font-size:19px; color:var(--muted); margin-bottom:28px; max-width:560px;}
+  .role-line strong{color:var(--ink); font-weight:600;}
+
+  .hero-meta{display:flex; flex-wrap:wrap; gap:10px 14px; margin-bottom:32px;}
+  .chip{
+    font-size:13px; padding:6px 12px; border-radius:100px;
+    background:var(--panel); border:1px solid var(--line); color:var(--muted);
+  }
+  .hero-actions{display:flex; flex-wrap:wrap; gap:12px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 20px; border-radius:8px; font-size:14px; font-weight:600;
+    text-decoration:none; transition:transform .15s, box-shadow .15s;
+  }
+  .btn-primary{background:var(--blue); color:#fff;}
+  .btn-primary:hover{transform:translateY(-1px); box-shadow:0 8px 18px -8px rgba(47,111,237,0.6);}
+  .btn-ghost{background:var(--panel); color:var(--ink); border:1px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--ink);}
+
+  /* ---- SECTIONS ---- */
+  section{padding:64px 0;}
+  .section-head{
+    display:flex; align-items:baseline; gap:12px; margin-bottom:32px;
+    border-bottom:1px solid var(--line); padding-bottom:16px;
+  }
+  .section-num{font-family:'IBM Plex Mono'; font-size:13px; color:var(--blue);}
+  .section-title{font-size:26px; font-weight:600; letter-spacing:-0.01em;}
+  .section-sub{color:var(--muted); font-size:15px; margin-top:-18px; margin-bottom:28px;}
+
+  /* summary */
+  .summary p{font-size:17px; color:#333A47; max-width:680px;}
+
+  /* skills — typed like data-schema */
+  .schema{border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--panel);}
+  .schema-row{
+    display:grid; grid-template-columns:180px 1fr;
+    border-bottom:1px solid var(--line);
+  }
+  .schema-row:last-child{border-bottom:none;}
+  .schema-key{
+    padding:16px 18px; font-family:'IBM Plex Mono'; font-size:13px; color:var(--muted);
+    background:#FBFCFD; border-right:1px solid var(--line);
+  }
+  .schema-val{padding:16px 18px; display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-family:'IBM Plex Mono'; font-size:12.5px; padding:5px 10px; border-radius:5px;
+    background:var(--blue-tint); color:#1E4FBE; white-space:nowrap;
+  }
+  .tag.teal{background:var(--teal-tint); color:#0B7568;}
+
+  @media (max-width:600px){
+    .schema-row{grid-template-columns:1fr;}
+    .schema-key{border-right:none; border-bottom:1px solid var(--line);}
+  }
+
+  /* experience */
+  .job{
+    display:grid; grid-template-columns:170px 1fr; gap:24px;
+    padding:28px 0; border-bottom:1px solid var(--line);
+  }
+  .job:last-child{border-bottom:none;}
+  .job-date{font-family:'IBM Plex Mono'; font-size:13px; color:var(--muted); padding-top:2px;}
+  .job-title{font-size:18px; font-weight:600; margin-bottom:2px;}
+  .job-org{color:var(--blue); font-size:14px; font-weight:500; margin-bottom:14px;}
+  .job-proj{
+    font-size:13px; color:var(--muted); margin:16px 0 8px; text-transform:uppercase; letter-spacing:0.04em; font-weight:600;
+  }
+  .job ul{list-style:none; display:flex; flex-direction:column; gap:9px;}
+  .job li{
+    position:relative; padding-left:18px; font-size:15px; color:#333A47;
+  }
+  .job li::before{
+    content:''; position:absolute; left:0; top:9px; width:6px; height:6px; border-radius:1px;
+    background:var(--teal);
+  }
+  @media (max-width:600px){ .job{grid-template-columns:1fr;} }
+
+  /* projects */
+  .proj-card{
+    border:1px solid var(--line); border-radius:12px; padding:26px; background:var(--panel);
+    display:grid; gap:16px;
+  }
+  .proj-head{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+  .proj-title{font-size:19px; font-weight:600;}
+  .proj-badge{font-family:'IBM Plex Mono'; font-size:12px; color:var(--muted); background:#F2F4F8; padding:5px 10px; border-radius:5px;}
+  .proj-card ul{list-style:none; display:flex; flex-direction:column; gap:9px;}
+  .proj-card li{position:relative; padding-left:18px; font-size:15px; color:#333A47;}
+  .proj-card li::before{content:''; position:absolute; left:0; top:9px; width:6px; height:6px; border-radius:1px; background:var(--blue);}
+  .proj-tags{display:flex; flex-wrap:wrap; gap:8px;}
+
+  /* certs + education */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  @media (max-width:700px){ .two-col{grid-template-columns:1fr;} }
+  .card{border:1px solid var(--line); border-radius:10px; padding:22px; background:var(--panel);}
+  .card h3{font-size:15px; margin-bottom:14px; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; font-weight:600;}
+  .cert-item{display:flex; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); font-size:14.5px;}
+  .cert-item:last-child{border-bottom:none;}
+  .cert-issuer{color:var(--muted); font-size:13px;}
+
+  /* footer / contact */
+  footer{padding:70px 0 90px;}
+  .contact-block{
+    background:#12141C; color:#fff; border-radius:16px; padding:48px 40px;
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:30px;
+  }
+  .contact-block h2{font-size:28px; margin-bottom:8px; font-weight:600;}
+  .contact-block p{color:#9AA2B4; font-size:15px;}
+  .contact-links{display:flex; gap:12px; flex-wrap:wrap;}
+  .contact-links a{
+    font-size:14px; padding:11px 18px; border-radius:8px; border:1px solid #2A2E3A;
+    text-decoration:none; color:#E8EAF0; transition:background .15s;
+  }
+  .contact-links a:hover{background:#1C1F2A;}
+  .contact-links a.primary{background:var(--blue); border-color:var(--blue);}
+
+  .fine-print{text-align:center; margin-top:30px; font-size:13px; color:var(--muted);}
+
+  /* scroll reveal */
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.show{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    .cursor{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<header>
+  <nav>
+    <div class="logo">yamuna<span class="dot">.</span>s</div>
+    <ul>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+    </ul>
+    <a class="nav-cta" href="mailto:akiyamu21@gmail.com">Contact</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Open to Data Analyst / Data Engineer roles</div>
+
+    <div class="query-block mono">
+      <div><span class="com">-- who is analyzing this data?</span></div>
+      <div><span class="kw">SELECT</span> name, role, experience <span class="kw">FROM</span> analyst <span class="kw">WHERE</span> focus = <span class="str">'accuracy'</span>;<span class="cursor"></span></div>
+    </div>
+
+    <h1>Yamuna S. <span class="accent">Data Analyst</span></h1>
+    <p class="role-line">Turning messy datasets into <strong>validated, trustworthy pipelines</strong> — 2.5+ years in data mapping, ETL testing, and Power BI reporting across Banking and Automotive.</p>
+
+    <div class="hero-meta">
+      <span class="chip">📍 Tamil Nadu, India</span>
+      <span class="chip">🏢 Genpact — Data Analyst</span>
+      <span class="chip">✉️ akiyamu21@gmail.com</span>
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="mailto:akiyamu21@gmail.com">Get in touch</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/yamuna-selvaraj" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="#" id="resume-link">Download résumé</a>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <span class="section-title display">Skills</span>
+    </div>
+    <div class="schema">
+      <div class="schema-row">
+        <div class="schema-key">data_analysis</div>
+        <div class="schema-val">
+          <span class="tag">Data Cleaning</span><span class="tag">Data Validation</span>
+          <span class="tag">Data Mapping</span><span class="tag">Data Profiling</span>
+          <span class="tag">Root Cause Analysis</span>
+        </div>
+      </div>
+      <div class="schema-row">
+        <div class="schema-key">query_and_logic</div>
+        <div class="schema-val">
+          <span class="tag teal">SQL</span><span class="tag teal">Data Quality Management</span>
+        </div>
+      </div>
+      <div class="schema-row">
+        <div class="schema-key">tools</div>
+        <div class="schema-val">
+          <span class="tag">Excel — Pivot / VLOOKUP</span><span class="tag">Power BI — DAX</span>
+          <span class="tag">Power Query</span><span class="tag">DataMapper DMS</span><span class="tag">JIRA</span>
+        </div>
+      </div>
+      <div class="schema-row">
+        <div class="schema-key">testing</div>
+        <div class="schema-val">
+          <span class="tag teal">Manual Testing</span><span class="tag teal">Test Case Design</span>
+          <span class="tag teal">Defect Tracking</span><span class="tag teal">ETL Validation</span>
+        </div>
+      </div>
+      <div class="schema-row">
+        <div class="schema-key">reporting</div>
+        <div class="schema-val">
+          <span class="tag">KPI Reporting</span><span class="tag">Dashboard Development</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="reveal">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <span class="section-title display">Experience</span>
+    </div>
+
+    <div class="job">
+      <div class="job-date">Oct 2023 — Present</div>
+      <div>
+        <div class="job-title">Data Mapping Specialist</div>
+        <div class="job-org">Genpact</div>
+
+        <div class="job-proj">Project — CDK Dealer Management System · Aug 2024–Present</div>
+        <ul>
+          <li>Design and maintain source-to-target data mappings to transform dealer and financial datasets according to business requirements.</li>
+          <li>Execute SQL-based validation checks to verify source and target data during mapping and release cycles.</li>
+          <li>Perform data profiling, validation, and quality checks to ensure accuracy, completeness, and consistency of processed data.</li>
+          <li>Apply business rules and transformation logic to standardize incoming datasets across multiple systems.</li>
+          <li>Investigate production issues, conduct root cause analysis, and resolve data-related discrepancies.</li>
+          <li>Build operational reports and dashboards in Excel and Power BI to track processing volumes, exceptions, and performance metrics.</li>
+          <li>Partner with business analysts and client stakeholders to implement mapping enhancements and support UAT activities.</li>
+        </ul>
+
+        <div class="job-proj">Client Project — QA Manual Tester, Suncorp (Banking) · Feb–Jul 2024</div>
+        <ul>
+          <li>Performed functional, regression, and data validation testing for banking applications.</li>
+          <li>Validated backend data using SQL queries to ensure consistency between application and database layers.</li>
+          <li>Logged and tracked defects in JIRA, performed impact analysis, and collaborated with development teams for timely resolution.</li>
+          <li>Supported UAT and release validation activities by verifying critical business workflows.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <span class="section-title display">Projects</span>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-head">
+        <div class="proj-title">Sales Performance Dashboard</div>
+        <div class="proj-badge">Power BI</div>
+      </div>
+      <ul>
+        <li>Developed an interactive Power BI dashboard to analyze sales trends, profit, customer performance, and regional sales.</li>
+        <li>Cleaned and transformed raw sales data using Power Query.</li>
+        <li>Created DAX measures for Total Sales, Total Profit, Profit Margin, and Average Order Value.</li>
+        <li>Designed interactive views using KPI cards, line charts, bar charts, maps, and slicers with dynamic filtering by region, category, product, and year.</li>
+      </ul>
+      <div class="proj-tags">
+        <span class="tag">Power BI</span><span class="tag">Power Query</span><span class="tag">DAX</span><span class="tag teal">Data Visualization</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <span class="section-title display">Certifications &amp; Education</span>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <h3>Certifications</h3>
+        <div class="cert-item"><span>Power BI for Data Analysis</span><span class="cert-issuer">Genome · Genpact</span></div>
+        <div class="cert-item"><span>SQL for Data Analysis</span><span class="cert-issuer">Genome · Genpact</span></div>
+        <div class="cert-item"><span>Java Programming</span><span class="cert-issuer">HackerRank</span></div>
+      </div>
+      <div class="card">
+        <h3>Education</h3>
+        <div class="cert-item"><span>B.E. Computer Science &amp; Engineering</span><span class="cert-issuer">2019–2023</span></div>
+        <div style="font-size:13.5px; color:var(--muted); margin-top:4px;">K Ramakrishnan College of Technology, Trichy · CGPA 8.72</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="contact-block reveal">
+    <div>
+      <h2 class="display">Let's talk data.</h2>
+      <p>Open to Data Analyst and Data Engineer roles in Chennai &amp; Bangalore.</p>
+    </div>
+    <div class="contact-links">
+      <a class="primary" href="mailto:akiyamu21@gmail.com">akiyamu21@gmail.com</a>
+      <a href="tel:+919123573596">+91 91235 73596</a>
+      <a href="https://linkedin.com/in/yamuna-selvaraj" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <p class="fine-print">Built by Yamuna S · Tamil Nadu, India</p>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
